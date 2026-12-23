@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{koleksi}/{id} {
+      allow read: if koleksi in ['anggota', 'transaksi', 'info'];
+      allow write: if koleksi in ['anggota', 'transaksi', 'info']
+        && request.auth != null
+        && request.auth.token.email == 'bendahara@contoh.com';
+    }
+  }
+}

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ESDM Tennis Club – Buku Kas</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&family=Space+Mono:wght@700&family=Poppins:wght@500;700&family=Bungee&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6f4;--card:#fff;--ink:#14251f;--mut:#5d6f68;--line:#cfdad5;--court:#1d5c48;--ball:#d9ee3a;--red:#b33a2b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1a16;--card:#162520;--ink:#e8f0ec;--mut:#98aba3;--line:#2c423a;--red:#ff8d7c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1a16;--card:#162520;--ink:#e8f0ec;--mut:#98aba3;--line:#2c423a;--red:#ff8d7c}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+header{background:var(--court);color:#fff;border:3px solid #fff;outline:8px solid var(--court);margin:8px;padding:16px;text-align:center}
+h1,h2,#saldo{font-family:'Barlow Condensed',sans-serif;margin:0}
+#saldo{font-size:3rem;color:var(--ball)}
+h2{margin:24px 0 8px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px;min-width:0}
+button{cursor:pointer;font-weight:600}.utama{background:var(--ball);color:#14251f;border-color:var(--ball)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.baris>span:first-child{flex:1;overflow-wrap:anywhere}small{display:block;color:var(--mut)}
+.keluar{color:var(--red)}[hidden]{display:none!important}
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#10231d;--mut:#66736c;--line:#e3d9c2;--gold:#8a6a22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07110e;--card:#0f1f19;--ink:#f1ead8;--mut:#9dac9f;--line:#2b3a30;--gold:#d9bd78}}
+:root[data-theme=dark]{--bg:#07110e;--card:#0f1f19;--ink:#f1ead8;--mut:#9dac9f;--line:#2b3a30;--gold:#d9bd78}
+body{background:var(--bg);font-family:Manrope,system-ui,sans-serif;font-size:15px}
+header{margin:0;padding:32px 20px;border:1px solid #c9a95c;border-radius:24px;outline:1px solid #c9a95c66;outline-offset:-9px;background:radial-gradient(circle at 50% 0,#17503f,#06201a 75%);color:#f1ead8;box-shadow:0 18px 40px -18px #000a}
+h1,h2,#saldo{font-family:'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums}
+h1{font-size:2rem;color:#e6cd8b}
+#saldo{font-size:3.4rem;color:#fff;margin:10px 0 4px}
+#ringkas{color:#c5d3ca;font-size:.9rem}
+h2{font-size:1.7rem;color:var(--gold);margin:32px 0 12px}
+input,select,button{border-radius:12px;padding:11px 14px}
+button{border-color:var(--gold);color:var(--gold)}
+.utama{background:linear-gradient(135deg,#f0dca4,#c29a45);border-color:#c29a45;color:#1c1605}
+.baris{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:8px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+nav a{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 6px;border:1px solid var(--gold);border-radius:16px;color:var(--gold);font-weight:700;text-decoration:none;font-size:.85rem}
+nav a[aria-current]{background:linear-gradient(135deg,#f0dca4,#c29a45);color:#1c1605}
+#kembali{display:inline-block;color:var(--gold);margin-bottom:4px}
+header{position:relative}
+#admin{position:absolute;top:16px;right:16px;width:40px;height:40px;padding:8px;border-radius:50%;background:transparent;color:#e6cd8b;border-color:#e6cd8b}
+#admin[aria-pressed=true]{background:#e6cd8b;color:#1c1605}
+#admin svg{display:block;width:100%;height:100%}h1{padding:0 36px}
+#fp{display:flex;gap:8px;margin-top:12px}#fp input{flex:1}
+.tabel{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{padding:10px 5px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--gold)}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}td button{padding:6px 8px;font-size:.8rem}
+header{background:#06201a url("mural.jpg") center/cover;padding:0;aspect-ratio:1409/1118;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-shadow:0 2px 6px #000}
+header>div,header>h1{padding:0 10px;background:#06201a99}
+header>h1{padding-top:8px;font-size:1.5rem}
+#saldo{font-size:2.4rem;margin:0;line-height:1.1}
+#ringkas{padding-bottom:10px!important}
+#admin{background:#06201acc;top:10px;right:10px}
+header>div,header>h1{background:#04120e55;color:#fff;font-weight:700;text-shadow:0 3px 0 #000,0 0 12px #000}
+header>h1{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,7.5vw,2.6rem);color:#ffe45c;line-height:1.15}
+header>div{font-size:1.05rem}
+#saldo{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(2.6rem,13vw,4.2rem);color:#fff;-webkit-text-stroke:5px #06201a;paint-order:stroke fill;text-shadow:0 4px 0 #000,0 0 22px #ffd21f}
+#ringkas{color:#d9ff5c}
+#riau{position:absolute;top:8px;left:8px;height:72px;width:auto;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 4px 8px #000)}
+td:first-child,#rekap .baris>span,#hadir .baris>span{font-weight:800}
+#rekap small{font-weight:400}
+#v-utama h2{font-family:Bungee,Impact,sans-serif;font-weight:400;text-transform:uppercase;text-align:center;letter-spacing:1px;font-size:1.8rem}
+nav{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;padding:0 14px}
+summary{display:flex;justify-content:space-between;gap:8px;padding:14px 0;cursor:pointer;font-weight:700}
+summary span::before{content:'▸ ';color:var(--gold)}details[open] summary span::before{content:'▾ '}
+details .baris{border-width:1px 0 0;border-radius:0;margin:0;padding:10px 0;background:none}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:0;margin:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px #0003}
+nav a{flex:1;flex-direction:column;gap:4px;border:0;border-radius:14px;padding:6px 2px;font-size:.72rem;color:var(--mut)}
+nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{background:none;color:var(--gold)}nav a[aria-current] svg{background:#d9ee3a;color:#14251f;border-radius:12px;padding:2px 12px;width:48px}
+main{padding-bottom:110px}#kembali{display:inline-block;margin:12px 0 0;padding:10px 18px;border:1px solid var(--gold);border-radius:12px;font-weight:700;text-decoration:none}
+#rek{display:block;font-size:1.3rem;letter-spacing:1px;user-select:all}
+td button.tagihan{color:var(--red);border-color:var(--red);font-weight:700;text-decoration:underline;white-space:nowrap}
+dialog{width:min(92vw,400px);max-height:80vh;border:1px solid var(--gold);border-radius:20px;background:var(--card);color:var(--ink);padding:20px}
+dialog::backdrop{background:#000a}dialog h2{margin:0}dialog>button{width:100%;margin-top:14px}
+.baris:has(#rek){background:linear-gradient(135deg,#0b3c8c,#1270c9);border:2px solid #6fd0ff;color:#fff;font-family:Poppins,system-ui,sans-serif;font-weight:700}
+.baris:has(#rek) small{color:#d6ecff;font-weight:500}
+#rek{font-family:'Space Mono',monospace;font-size:1.55rem;color:#ffe45c;margin-top:4px}
+#salin{background:#fff;border-color:#fff;color:#0b3c8c}
+</style></head><body><main>
+<header><img id="riau" alt="Lambang Provinsi Riau" src="riau.png"><button id="admin" type="button" aria-label="Masuk admin" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button><h1>ESDM Tennis Club</h1><div>Saldo akhir</div><div id="saldo">Rp 0</div><div id="ringkas"></div></header>
+<form id="fp" hidden><input type="password" id="pass" placeholder="Password admin" required aria-label="Password admin" autocomplete="current-password"><button class="utama">Masuk</button></form>
+<nav><a href="#utama"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg>Beranda</a><a href="#semua" class="umum"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Uang masuk</a><a href="#iuran" class="adm" hidden><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>Iuran</a><a href="#masuk" class="adm" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Masuk lain</a><a href="#riwayat"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>Riwayat</a><a href="#keluar"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg>Uang keluar</a></nav>
+<a id="kembali" href="#utama" hidden>Keluar admin</a>
+<p id="info" role="status">Memuat data…</p>
+
+<button type="button" id="impor" class="utama" hidden>Impor data awal</button><section id="v-utama"><div class="baris"><span>Pembayaran via transfer<small>Bank Riau Kepri Syariah a.n. Andi Satria</small><b id="rek">8203189660</b></span><button type="button" id="salin">Salin</button></div><div class="baris" style="margin:0"><span>Ketersediaan bola</span><b id="bola">–</b></div>
+<form id="fb" class="edit" hidden style="margin-top:8px"><input type="number" id="jbola" min="0" step="1" placeholder="Jumlah bola" required aria-label="Jumlah bola"><button>Ubah stok bola</button></form><h2>Iuran game</h2><div id="pemain"></div></section>
+
+<section id="v-iuran"><h2>Ringkasan iuran anggota</h2><div id="rekap"></div>
+<div class="edit" hidden><h2>Catat game</h2>
+<p><label>Tanggal main <input type="date" id="main"></label> <label>Iuran Rp <input type="number" id="nominal" min="1" value="10000" style="width:110px"></label></p>
+<div id="hadir"></div>
+<form id="fa"><input id="nama" placeholder="Nama anggota baru" required><button>Tambah anggota</button></form></div></section>
+
+<section id="v-kas"><h2 id="judul"></h2><p id="total"></p>
+<form id="ft" class="edit" hidden>
+<input type="date" id="tgl" required aria-label="Tanggal">
+<input type="number" id="jumlah" min="1" placeholder="Jumlah (Rp)" required>
+<input id="ket" placeholder="Keterangan" required style="grid-column:1/-1">
+<button class="utama" style="grid-column:1/-1">Simpan</button></form>
+<div id="transaksi" style="margin-top:12px"></div></section>
+<section id="v-riwayat" hidden><h2>Riwayat game</h2><div id="riwayat"></div></section>
+<dialog id="modal"></dialog>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+window.claude={use:async n=>n==='db'?firebase.firestore():{canEdit:async()=>true}};
+const $=id=>document.getElementById(id), rp=n=>(n<0?'-':'')+'Rp '+Math.abs(n).toLocaleString('id-ID');
+let db,edit=false,admin=false,bisa=false,T=[],A=[],view='utama';
+const hari=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('tgl').value=$('main').value=hari;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const tglID=t=>new Date(t+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function baris(judul,sub){const d=el('div',null,'baris'),s=el('span',judul);if(sub)s.append(el('small',sub));d.append(s);return d}
+function isi(id,rows,kosong){$(id).replaceChildren(...rows);if(!rows.length)$(id).textContent=kosong}
+async function simpan(fn){try{await fn();$('info').textContent=''}catch(e){$('info').textContent='Gagal menyimpan. Periksa koneksi atau izin edit, lalu coba lagi.';render()}}
+const tid=(a,t)=>'iuran_'+a.id+'_'+t, sudah=(a,t)=>T.some(x=>x.id===tid(a,t));
+
+function status(a,t){
+ const n=a.main[t],lunas=sudah(a,t),s=el(edit?'button':'b',lunas?'✓ Lunas':'Belum bayar',lunas?(edit?'utama':''):'keluar');
+ if(edit)s.onclick=()=>{s.disabled=true;simpan(()=>lunas?db.doc('transaksi/'+tid(a,t)).delete():db.doc('transaksi/'+tid(a,t)).set({tgl:t,ket:'Iuran main '+t+' – '+a.nama,jenis:'masuk',jumlah:n}))};
+ return s}
+
+function rincian(a){
+ const L=Object.entries(a.main).filter(([t])=>!sudah(a,t)).sort().map(([t,n])=>[tglID(t),n,t]);
+ if(a.tunggakan)L.unshift(['Mutasi 2026',a.tunggakan]);
+ const tutup=el('button','Tutup','utama');tutup.onclick=()=>$('modal').close();
+ $('modal').replaceChildren(el('h2',a.nama),el('small','Belum dibayar'),...L.map(([k,n,t])=>{const r=baris(k);r.append(el('b',rp(n),'keluar'));
+  if(t){r.querySelector('span').append(el('small','Lihat peserta ›'));r.style.cursor='pointer';r.tabIndex=0;r.setAttribute('role','button');r.onclick=()=>keGame(t);r.onkeydown=e=>{if(e.key==='Enter')keGame(t)}}
+  return r}),baris('Total '+rp(L.reduce((s,x)=>s+x[1],0))),tutup);
+ $('modal').showModal()}
+function keGame(t){
+ $('modal').close();buka.clear();buka.add('game'+t);
+ if(view==='riwayat')render();else location.hash='riwayat';
+ setTimeout(()=>$('game'+t)?.scrollIntoView({block:'start'}),100)}
+const buka=new Set();
+function render(){
+ $('impor').hidden=!(edit&&!A.length&&!T.length);
+ let masuk=0,keluar=0;T.forEach(t=>t.jenis==='masuk'?masuk+=t.jumlah:keluar+=t.jumlah);
+ $('saldo').textContent=rp(masuk-keluar);
+ $('ringkas').textContent='Masuk '+rp(masuk)+', keluar '+rp(keluar);
+ const M=A.map(a=>({...a,main:a.main||{}})).sort((a,b)=>a.nama.localeCompare(b.nama));
+
+ const G=[...new Set(M.flatMap(a=>Object.keys(a.main)))].sort().slice(-3);
+ const utang=a=>Object.entries(a.main).reduce((x,[t,n])=>sudah(a,t)?x:x+n,a.tunggakan||0);
+ const P=M;
+ const tbl=el('table'),kep=tbl.insertRow();
+ ['Nama',...G.map(t=>new Date(t+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'})),'Belum bayar'].forEach(x=>kep.append(el('th',x)));
+ P.forEach(a=>{const tr=tbl.insertRow();tr.append(el('td',a.nama));
+  G.forEach(t=>{const td=el('td',a.main[t]?null:'–');if(a.main[t])td.append(status(a,t));tr.append(td)});
+  const u=utang(a);const sel=el('td',u?rp(u):'–',u?'keluar':'');tr.append(sel);
+  if(u){const q=el('button',rp(u),'tagihan');q.type='button';q.onclick=()=>rincian(a);sel.replaceChildren(q);
+   const g=Object.keys(a.main).filter(t=>!sudah(a,t)).length;
+   sel.append(el('small',[g?g+' game':'',a.tunggakan?'Mutasi 2026':''].filter(Boolean).join(' + ')))}
+  if(edit){const e=el('button','Edit');e.onclick=()=>{
+   const i=el('input'),ok=el('button','Simpan'),x=el('button','Batal');i.type='number';i.min=0;i.value=u;i.style.width='90px';i.setAttribute('aria-label','Belum bayar '+a.nama);
+   x.onclick=render;
+   ok.onclick=()=>{const v=Math.round(+i.value);if(i.value===''||!(v>=0))return;ok.disabled=true;
+    const main={...a.main};let lama=v-(u-(a.tunggakan||0));
+    if(lama<0){Object.keys(main).forEach(t=>{if(!sudah(a,t))delete main[t]});lama=v}
+    simpan(async()=>{await db.doc('anggota/'+a.id).set({nama:a.nama,main,tunggakan:lama});render()})};
+   sel.replaceChildren(i,ok,x)};sel.append(el('br'),e)}
+  if(edit&&a.tunggakan){const b=el('button','Lunasi '+rp(a.tunggakan));b.onclick=()=>{if(!b.dataset.yakin){b.dataset.yakin=1;b.textContent='Yakin lunas?';return}b.disabled=true;simpan(async()=>{await db.doc('transaksi/iuran_'+a.id+'_lama-'+uid()).set({tgl:hari,ket:'Pelunasan tunggakan – '+a.nama,jenis:'masuk',jumlah:a.tunggakan});await db.doc('anggota/'+a.id).set({nama:a.nama,main:a.main,tunggakan:0})})};sel.append(el('br'),b)}});
+ const bungkus=el('div',null,'tabel');bungkus.append(tbl);
+ isi('pemain',P.length?[bungkus]:[],'Belum ada anggota.');
+
+ isi('rekap',M.map(a=>{
+  const bayar=T.filter(t=>t.id.startsWith('iuran_'+a.id+'_')).reduce((s,t)=>s+t.jumlah,0);
+  const utang=Object.entries(a.main).reduce((s,[t,n])=>sudah(a,t)?s:s+n,a.tunggakan||0);
+  const d=baris(a.nama,Object.keys(a.main).length+'x main, sudah bayar '+rp(bayar));
+  d.append(el('b',utang?'Kurang '+rp(utang):'Tidak ada tunggakan',utang?'keluar':''));return d}),'Belum ada anggota.');
+
+ isi('riwayat',[...new Set(M.flatMap(a=>Object.keys(a.main)))].sort().reverse().map(t=>{
+  const Q=M.filter(a=>a.main[t]),d=el('details'),s=el('summary'),k='game'+t;d.id=k;
+  s.append(el('span',tglID(t)),el('b',Q.length+' pemain'));d.append(s);
+  d.open=buka.has(k);d.ontoggle=()=>d.open?buka.add(k):buka.delete(k);
+  Q.forEach(a=>{const r=baris(a.name||a.nama,rp(a.main[t]));r.append(status(a,t));d.append(r)});
+  return d}),'Belum ada game yang dicatat.');
+ const tg=$('main').value;
+ isi('hadir',M.map(a=>{
+  const d=baris(a.nama),l=el('label'),c=el('input');c.type='checkbox';c.checked=!!a.main[tg];c.disabled=!tg||sudah(a,tg);
+  c.onchange=()=>{const main={...a.main},n=Math.round(+$('nominal').value);
+   if(c.checked){if(!(n>0)){c.checked=false;$('info').textContent='Isi nominal iuran dulu.';return}main[tg]=n}else delete main[tg];
+   c.disabled=true;simpan(()=>db.doc('anggota/'+a.id).set({nama:a.nama,main,tunggakan:a.tunggakan||0}))};
+  l.append(c,' Main');d.append(l);if(a.main[tg])d.append(status(a,tg));return d}),'Belum ada anggota.');
+
+ if(['masuk','keluar','semua'].includes(view)){
+  const L=T.filter(t=>view==='semua'?t.jenis==='masuk':t.jenis===view&&!t.id.startsWith('iuran_')).sort((a,b)=>b.tgl.localeCompare(a.tgl));
+  const jml=x=>rp(x.reduce((s,t)=>s+t.jumlah,0));
+  $('total').textContent='Total '+jml(L)+(view==='semua'?' (iuran '+jml(L.filter(t=>t.id.startsWith('iuran_')))+', lainnya '+jml(L.filter(t=>!t.id.startsWith('iuran_')))+')':'');
+  const buat=t=>{const d=baris(t.ket,tglID(t.tgl));d.append(el('b',rp(t.jumlah),t.jenis));
+   if(edit&&view!=='semua'){const b=el('button','Hapus');b.onclick=()=>{if(b.textContent==='Hapus'){b.textContent='Yakin hapus?';return}simpan(()=>db.doc('transaksi/'+t.id).delete())};d.append(b)}
+   return d};
+  const grup=[...new Set(L.map(t=>t.tgl))].map(tg=>{
+   const X=L.filter(t=>t.tgl===tg).sort((a,b)=>a.ket.localeCompare(b.ket)),d=el('details'),s=el('summary');
+   s.append(el('span',tglID(tg)),el('b',jml(X),X[0].jenis));d.append(s);
+   d.open=buka.has(tg);d.ontoggle=()=>d.open?buka.add(tg):buka.delete(tg);
+   X.forEach(t=>{const r=baris(!t.id.startsWith('iuran_')?t.ket:t.ket.split(' – ').pop()+(t.id.includes('_lama')?' (tunggakan)':''));r.append(el('b',rp(t.jumlah)));
+    if(edit&&view==='keluar'){const h=el('button','Hapus');h.onclick=()=>{if(h.textContent==='Hapus'){h.textContent='Yakin hapus?';return}simpan(()=>db.doc('transaksi/'+t.id).delete())};r.append(h)}
+    d.append(r)});
+   return d});
+  isi('transaksi',view!=='masuk'?grup:L.map(buat),'Belum ada catatan.')}
+}
+function pindah(){
+ const h=location.hash.slice(1);view=(admin?['iuran','masuk','keluar','semua','riwayat']:['semua','keluar','riwayat']).includes(h)?h:'utama';
+ $('v-utama').hidden=view!=='utama';$('v-iuran').hidden=view!=='iuran';$('v-kas').hidden=!['masuk','keluar','semua'].includes(view);
+ $('ft').hidden=!edit||view==='semua';$('v-riwayat').hidden=view!=='riwayat';
+ $('kembali').hidden=!admin;
+ $('judul').textContent=view==='keluar'?'Uang keluar':view==='semua'?'Uang masuk':'Uang masuk lainnya';
+ document.querySelectorAll('nav a').forEach(x=>x.hash==='#'+view?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+ render();scrollTo(0,0)}
+addEventListener('hashchange',pindah);pindah();
+function mode(on){admin=on;edit=on&&bisa;
+ document.querySelectorAll('.edit').forEach(x=>x.hidden=!edit);
+ document.querySelectorAll('.adm').forEach(x=>x.hidden=!on);document.querySelector('.umum').hidden=on;$('fp').hidden=true;
+ $('admin').setAttribute('aria-pressed',on);$('admin').setAttribute('aria-label',on?'Keluar admin':'Masuk admin');
+ $('info').textContent=on&&!bisa?'Akun ini hanya punya izin lihat, jadi tidak bisa menginput.':'';
+ pindah()}
+$('admin').onclick=()=>{if(admin)return auth.signOut();$('fp').hidden=!$('fp').hidden;if(!$('fp').hidden)$('pass').focus()};
+$('fp').onsubmit=async e=>{e.preventDefault();const p=$('pass').value;$('pass').value='';$('info').textContent='Memeriksa…';
+ try{await auth.signInWithEmailAndPassword(ADMIN_EMAIL,p)}catch(x){$('info').textContent='Password salah atau tidak ada koneksi.'}};
+$('impor').onclick=async()=>{$('impor').disabled=true;await simpan(async()=>{const d=await (await fetch('data-awal.json')).json();for(const [p,v] of d)await db.doc(p).set(v)});$('impor').disabled=false};
+
+$('salin').onclick=async()=>{try{await navigator.clipboard.writeText('8203189660');$('salin').textContent='Tersalin'}catch(e){getSelection().selectAllChildren($('rek'));$('salin').textContent='Tekan lama untuk salin'}};
+$('kembali').onclick=e=>{e.preventDefault();location.hash='utama';auth.signOut()};
+$('main').onchange=render;
+$('ft').onsubmit=e=>{e.preventDefault();const n=Math.round(+$('jumlah').value),jenis=view;if(!(n>0))return;
+ simpan(async()=>{await db.doc('transaksi/'+uid()).set({tgl:$('tgl').value,jenis,ket:$('ket').value.trim(),jumlah:n});$('ket').value=$('jumlah').value=''})};
+$('fb').onsubmit=e=>{e.preventDefault();const n=+$('jbola').value;simpan(async()=>{await db.doc('info/bola').set({jumlah:n});$('jbola').value=''})};
+$('fa').onsubmit=e=>{e.preventDefault();const nama=$('nama').value.trim();if(!nama)return;
+ simpan(async()=>{await db.doc('anggota/'+uid()).set({nama});$('nama').value=''})};
+
+(async()=>{
+ db=await window.claude?.use('db');
+ if(!db){$('info').textContent='Database belum tersambung. Periksa firebase-config.js.';return}
+ const user=await window.claude.use('user');
+ bisa=(await user?.canEdit())??false;auth.onAuthStateChanged(u=>mode(!!u&&u.email===ADMIN_EMAIL));
+ const gagal=()=>$('info').textContent='Data tidak bisa dimuat. Muat ulang halaman.';
+ const dengar=(nama,f)=>db.collection(nama).onSnapshot(q=>{f(q.docs.map(d=>({...d.data(),id:d.id})));$('info').textContent='';render()},gagal);
+ dengar('info',x=>{const b=x.find(d=>d.id==='bola');$('bola').textContent=b?b.jumlah+' bola ('+(b.jumlah/4).toLocaleString('id-ID')+' tabung)':'–'});
+ dengar('transaksi',x=>T=x);dengar('anggota',x=>A=x);
+})();
+</script></body></html>
